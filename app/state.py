@@ -6,8 +6,8 @@ class LumiState(TypedDict, total=False):
     generatedResp: str
     response: str
 
-    input_safe: bool
-    output_safe: bool
+    input_validate: bool
+    output_validate: bool
 
     risk_category: str
     generation_failed: bool
