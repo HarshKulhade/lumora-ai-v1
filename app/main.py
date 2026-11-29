@@ -1,22 +1,16 @@
 import json
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from graph import graph
+from uuid import uuid4
 app = FastAPI()
 
-"""class ChatInput(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        str_strip_whitespace=True
-    )
-
-    message : str = Field(
-        min_length=1,
-        max_length=2000
-    )"""
 
 @app.websocket("/ws/chat")
 async def chat(ws : WebSocket):
     await ws.accept()
+
+    thread_id = str(uuid4())
+    sessionconfig = {"configurable": {"thread_id":thread_id}}
 
     try:
         while True:
@@ -32,7 +26,7 @@ async def chat(ws : WebSocket):
 
             result = await graph.ainvoke({
                 "message":payload.get("message")
-            })
+            }, config=sessionconfig)
             await ws.send_json({
                 "status":result["status"],
                 "response": result["response"]

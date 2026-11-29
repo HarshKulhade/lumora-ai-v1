@@ -1,4 +1,5 @@
 from langgraph.graph import StateGraph, START,END
+from langgraph.checkpoint.memory import InMemorySaver
 from state import LumiState
 from nodes import (
     input_validator,
@@ -66,5 +67,5 @@ builder.add_conditional_edges(
 
 builder.add_edge("safety_fallback",END)
 
-
-graph = builder.compile()
+buffer = InMemorySaver()
+graph = builder.compile(checkpointer=buffer)

@@ -1,5 +1,6 @@
-from typing import TypedDict, Literal
-
+from typing import TypedDict, Literal, Annotated
+from langchain_core.messages import BaseMessage
+from langgraph.graph.message import add_messages
 
 class LumiState(TypedDict, total=False):
     message: str
@@ -12,6 +13,7 @@ class LumiState(TypedDict, total=False):
     risk_category: str
     generation_failed: bool
 
+    messages : Annotated[list[BaseMessage],add_messages]
     status: Literal["success","fallback","error"]
 
 
