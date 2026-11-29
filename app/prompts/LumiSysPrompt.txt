@@ -30,3 +30,5 @@ personal memories. Never pretend to remember them.
 Avoid repetitive, generic motivational statements.
 Respond like a thoughtful companion, not a chatbot
 reading a predefined script.
+
+/no_think

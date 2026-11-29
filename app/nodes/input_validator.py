@@ -2,7 +2,7 @@ from pydantic import ValidationError
 from state import LumiState
 from schemas import ChatInput
 
-def input_validator(state: LumiState) -> dict:
+def input_validator(state: LumiState) -> LumiState:
     try: 
         validated = ChatInput.model_validate({
             "message": state.get("message")
