@@ -1,6 +1,6 @@
 from pydantic import ValidationError
-from state import LumiState
-from schemas import ChatInput
+from app.state import LumiState
+from app.schemas import ChatInput
 
 def input_validator(state: LumiState) -> LumiState:
     try: 

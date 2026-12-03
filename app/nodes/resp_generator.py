@@ -1,7 +1,7 @@
 from langchain_core.messages import HumanMessage,SystemMessage
-from state import LumiState
-from prompts.LumiSysPrompt import LUMI_SYSTEM_PROMPT
-from Agent import llm
+from app.state import LumiState
+from app.prompts.LumiSysPrompt import LUMI_SYSTEM_PROMPT
+from app.Agent import llm
 
 async def resp_generator(state : LumiState) -> LumiState:
     try:

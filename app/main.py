@@ -1,6 +1,6 @@
 import json
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from graph import graph
+from app.graph import graph
 from uuid import uuid4
 app = FastAPI()
 

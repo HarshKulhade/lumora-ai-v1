@@ -1,17 +1,21 @@
 from langgraph.graph import StateGraph, START,END
 from langgraph.checkpoint.memory import InMemorySaver
-from state import LumiState
-from nodes import (
+from app.state import LumiState
+from app.nodes.input_validator import input_validator
+from app.nodes.resp_generator import resp_generator
+from app.nodes.output_validator import output_validator
+from app.nodes.safetyfallback import safetyfallback
+"""from app.nodes import (
     input_validator,
     resp_generator,
     output_validator,
     safetyfallback
-)
+)"""
 
 def route_input(state: LumiState):
     return(
         "generate_response"
-        if state["input_validator"] is True
+        if state["input_validate"] is True
         else "safe_fallback"
     )
 
@@ -69,3 +73,6 @@ builder.add_edge("safety_fallback",END)
 
 buffer = InMemorySaver()
 graph = builder.compile(checkpointer=buffer)
+
+
+
