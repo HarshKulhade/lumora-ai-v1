@@ -19,7 +19,7 @@ async def output_validator(state: LumiState) -> LumiState:
                  
             }))
         ])
-        if result.output_validate is True:
+        if result.output_validate is True and result.risk_category=="none":
              return{
                   "output_validate":True,
                   "risk_category": "none",
