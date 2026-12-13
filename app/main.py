@@ -25,7 +25,14 @@ async def chat(ws : WebSocket):
                 continue
 
             result = await graph.ainvoke({
-                "message":payload.get("message")
+                "message":payload.get("message"),
+                "generatedResp": "",
+                "response": "",
+                "input_validate": False,
+                "output_validate": False,
+                "generation_failed": False,
+                "risk_category": "none",
+                "status": "error"
             }, config=sessionconfig)
             await ws.send_json({
                 "status":result["status"],
