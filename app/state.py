@@ -5,9 +5,11 @@ from langgraph.graph.message import add_messages
 
 
 class LumiState(TypedDict, total=False):
+    user_id: str
     message: str
     generatedResp: str
     response: str
+    
 
     input_validate: bool
     output_validate: bool

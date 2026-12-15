@@ -1,14 +1,17 @@
 import json
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from app.graph import graph
+from app.state import LumiState
 from uuid import uuid4
 app = FastAPI()
+
 
 
 @app.websocket("/ws/chat")
 async def chat(ws : WebSocket):
     await ws.accept()
 
+    user_id = "harshkulhadetest"
     thread_id = str(uuid4())
     sessionconfig = {"configurable": {"thread_id":thread_id}}
 
@@ -25,6 +28,7 @@ async def chat(ws : WebSocket):
                 continue
 
             result = await graph.ainvoke({
+                "user_id": user_id,
                 "message":payload.get("message"),
                 "generatedResp": "",
                 "response": "",
