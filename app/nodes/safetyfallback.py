@@ -7,7 +7,7 @@ async def safetyfallback(state : LumiState) -> LumiState:
             "status":"fallback",
             "response":"Unable to Generate response"
         }
-    if state["intput_validate"] is False:
+    if state["input_validate"] is False:
         return{
             "status":"fallback",
             "response":"invalid input"

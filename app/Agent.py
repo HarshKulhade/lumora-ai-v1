@@ -1,12 +1,6 @@
-
-from pathlib import Path
-
-from langchain.agents import create_agent
 from langchain_ollama import ChatOllama
-from app.prompts.LumiSysPrompt import LUMI_SYSTEM_PROMPT
 from app.schemas import OutputValidation
 
-from langgraph.checkpoint.memory import InMemorySaver
 
 llm = ChatOllama(
     model="qwen3:1.7b",
@@ -42,7 +36,14 @@ validator_llm = ChatOllama(
 chatconfig = {"configurable": {"thread_id":"Lumi_bench_session-1"}}
 user_msg = input("Enter Msg: ")
 while user_msg!="/bye":
-    resp = agent.invoke({"messages": [("user", user_msg)]}, config=chatconfig)
-    
+    memories = client.search(user_msg ,filters={"user_id":"Lumi_bench_session-1"})
+    resp = agent.invoke({"messages": [("system",f"use these retrived memories {memories}"),("user", user_msg)]}, config=chatconfig, )
     print(f"AI Message : {resp["messages"][-1].content}")
-    user_msg = input("Enter Msg: ")"""
+    messages = [
+        {"role":"user","content":user_msg},
+        {"role":"assistant","content":{resp["messages"][-1].content}}
+    ]
+    client.add(messages,user_id="Lumi_bench_session-1")
+
+    user_msg = input("Enter Msg: ")
+"""
